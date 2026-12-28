@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="swrdfgd">
+    <title>ONMIPA Wilayah 2011 - Analisis Kompleks - Bagian Pertama - No. 2 | Ruang ONMIPA</title>
+    
+    <!-- 1. FONT & STYLING -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Merriweather', 'serif'] },
+                    colors: { emerald: { 800: '#065f46', 900: '#064e3b', 950: '#022c22' }, amber: { 500: '#f59e0b', 600: '#d97706' } }
+                }
+            }
+        }
+    </script>
+
+    <!-- 2. MATHJAX (Tanpa Polyfill) -->
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ================= NAVBAR GLOBAL ================= -->
+    <nav class="bg-emerald-950 text-white shadow-lg border-b-4 border-amber-500 sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+            <a href="../index.html" class="flex items-center gap-3 font-serif text-xl font-bold hover:text-amber-500 transition">
+                <svg class="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Ruang ONMIPA
+            </a>
+        </div>
+    </nav>
+
+    <!-- ================= MULAI AREA KONTEN SOAL (EDIT DI SINI) ================= -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-4xl">
+        
+        <!-- Breadcrumb Navigasi -->
+		<!-- Breadcrumb sebagai penunjuk teks murni (Sangat direkomendasikan jika semua menu ada di SPA index.html) -->
+		<div class="mb-6 flex flex-wrap items-center text-sm text-gray-500 gap-2">
+			<a href="../index.html" class="hover:text-emerald-800 flex items-center gap-1">
+				<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+				Beranda
+			</a> 
+			<span>/</span>
+			<span class="text-gray-600">Tingkat Wilayah (2011)</span> 
+			<span>/</span>
+			<span class="text-gray-600">Analisis Kompleks</span> 
+			<span>/</span>
+			<span class="text-gray-600">Bagian Pertama</span> 
+			<span>/</span>
+			<span class="text-emerald-900 font-semibold">Soal No. 2</span>
+		</div>
+
+        <!-- Judul Halaman -->
+        <div class="mb-8">
+            <h1 class="font-serif text-3xl font-bold text-emerald-950 mb-2">Soal Bagian Pertama - Nomor 2</h1>
+            <p class="text-gray-600 font-medium">Seleksi Tingkat Wilayah ONMIPA-PT 2011 — Bidang Analisis Kompleks</p>
+        </div>
+
+        <!-- Teks Soal -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-6">
+            <div class="bg-emerald-50 border-b border-emerald-100 px-6 py-4">
+                <h2 class="font-bold text-emerald-900">Naskah Soal</h2>
+            </div>
+            <div class="px-6 py-8 text-lg leading-relaxed text-gray-800 space-y-4">
+                <p>Tentukan luas daerah peta dari hasil pemetaan daerah \(\left\{z=x+iy\in\mathbb{C} | -1 &lt; x \leq 2, -1 \leq y &lt; 3\right\}\) oleh transformasi linear \(T(z)=(1+i\sqrt{3})z+2-i\).</p>
+            </div>
+        </div>
+
+        <!-- Tombol Toggle Pembahasan (Biarkan Saja) -->
+        <div class="text-center mb-6">
+            <button id="btnToggle" class="bg-emerald-900 hover:bg-emerald-800 text-white font-semibold py-3 px-8 rounded-full shadow-md transition-all">
+                Lihat Pembahasan
+            </button>
+        </div>
+
+        <!-- Teks Pembahasan -->
+        <div id="boxPembahasan" class="hidden bg-white rounded-xl shadow-md border-t-4 border-amber-500 overflow-hidden mb-12">
+            <div class="bg-gray-50 border-b border-gray-100 px-6 py-4">
+                <h2 class="font-bold text-gray-900">Alternatif Penyelesaian</h2>
+            </div>
+            <div class="px-6 py-8 text-md leading-relaxed text-gray-800 space-y-4">
+				<p>Diketahui daerah asal \(D=\left\{z=x+iy\in\mathbb{C} | -1 &lt; x \leq 2, -1 \leq y &lt; 3\right\}\) yang dipetakan oleh transformasi linear (afin) \(T(z)=(1+i\sqrt{3})z+2-i\).</P>
+				<p>Kira-kira idenya gimana yah? Perhatikan bahwa \(T\) adalah komposisi dari transformasi-transformasi geometri berupa rotasi, dilatasi, dan translasi. Kalau masih kurang jelas, kita bisa misalkan \(a=1+i\sqrt{3}=re^{i\theta}\) dengan \(r=\left|a\right|=\sqrt{1^2+\sqrt{3}^2}=2\). Dapat ditulis:</p>
+	                <div class="bg-gray-100 p-4 rounded-lg text-center overflow-x-auto">
+                    \[
+					T(z) = (1+i\sqrt{3})z+2-i = az + 2i-1 = re^{i\theta}z + 2 - i
+					\]
+                </div>	
+				<p>Jadi, \(T\) adalah komposisi dari rotasi dengan sudut sebesar \(\theta\), dilatasi dengan faktor skalar \(r=2\) dan translasi sejauh \(2-i\).</p>
+				<p>Perhatikan bahwa jika suatu bangun datar (atau daerah) dirotasi atau ditranslasi maka luasnya tidak akan berubah (isometri). Namun, jika didilatasikan dengan faktor skalar \(k\) maka luasnya akan menjadi \(k^2\) kali lipat. Jadi, luas hasil pemetaannnya tidak lain sama dengan luas daerah \(D\) dikali \(r^2 = 4\).</p>
+				<p>Karena \(D\) berupa persegi panjang dengan panjang sisi-sisinya adalah \(\Delta x = 2 - (-1) = 3\) dan \(\Delta y = 3 - (-1) = 4\) maka luas daerah \(D\) adalah \(3\times 4=12\) sehingga luas daerah dari hasil pemetaan daerah \(D\) oleh pemetaan \(T\) adalah \(4\times 12=\boxed{48}\).
+			
+				<div class="arg-komp">
+				  <div class="arg-komp-stage">
+					<svg id="komp-svg" viewBox="0 0 680 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animasi komposisi transformasi linear bidang kompleks">
+					  <defs>
+						<marker id="komp-axis-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+						  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+						</marker>
+						<marker id="komp-vec-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+						  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D55E00"/>
+						</marker>
+					  </defs>
+					  <g id="komp-grid"></g>
+					  <g id="komp-axes"></g>
+					  <g id="komp-domain"></g>
+					  <g id="komp-guides"></g>
+					  <g id="komp-moving"></g>
+					</svg>
+				  </div>
+
+				  <div class="arg-komp-bar">
+					<button type="button" id="komp-toggle" class="arg-komp-btn">Jeda</button>
+					<button type="button" id="komp-reset" class="arg-komp-btn arg-komp-btn-sub">Ulang</button>
+					<input type="range" id="komp-slider" min="0" max="3" step="0.005" value="0" aria-label="Tahap komposisi">
+					<span id="komp-label" class="arg-komp-step">Asal: D</span>
+				  </div>
+				</div>
+
+				<style>
+				  .arg-komp {
+					--bg: #ffffff;
+					--border: #dbe2ea;
+					--grid-minor: #f1f5f9;
+					--grid-major: #dde4ec;
+					--axis: #334155;
+					--text: #1e293b;
+					--muted: #64748b;
+					--blue: #0072B2;
+					--orange: #D55E00;
+					--panel: #f8fafc;
+					max-width: 680px;
+					margin: 0 auto;
+					font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+					color: var(--text);
+				  }
+				  .arg-komp-stage {
+					background: var(--bg);
+					border: 1px solid var(--border);
+					border-radius: 10px 10px 0 0;
+					overflow: hidden;
+				  }
+				  .arg-komp-stage svg {
+					display: block;
+					width: 100%;
+					height: auto;
+				  }
+				  .arg-komp-halo {
+					paint-order: stroke;
+					stroke: var(--bg);
+					stroke-width: 4px;
+					stroke-linejoin: round;
+				  }
+				  .arg-komp-bar {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					gap: 10px;
+					padding: 10px 12px;
+					background: var(--panel);
+					border: 1px solid var(--border);
+					border-top: none;
+					border-radius: 0 0 10px 10px;
+				  }
+				  .arg-komp-btn {
+					border: 1px solid #0072B2;
+					background: #0072B2;
+					color: #fff;
+					font-size: 13px;
+					font-weight: 600;
+					padding: 5px 12px;
+					border-radius: 6px;
+					cursor: pointer;
+				  }
+				  .arg-komp-btn-sub {
+					background: #fff;
+					color: var(--text);
+					border-color: var(--border);
+				  }
+				  .arg-komp-btn:hover { opacity: 0.9; }
+				  .arg-komp-bar input[type="range"] {
+					flex: 1 1 180px;
+					accent-color: var(--orange);
+					cursor: pointer;
+				  }
+				  .arg-komp-step {
+					font-size: 12.5px;
+					font-weight: 600;
+					color: var(--orange);
+					min-width: 168px;
+					text-align: right;
+					font-variant-numeric: tabular-nums;
+				  }
+				</style>
+
+				<script>
+				(() => {
+				  const NS = "http://www.w3.org/2000/svg";
+				  const W = 680, H = 480, S = 34, OX = 306, OY = 289;
+				  const px = x => OX + x * S;
+				  const py = y => OY - y * S;
+
+				  const el = (tag, attrs = {}, parent = null) => {
+					const n = document.createElementNS(NS, tag);
+					for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+					if (parent) parent.appendChild(n);
+					return n;
+				  };
+				  const txt = (str, attrs, parent) => {
+					const t = el("text", attrs, parent);
+					t.textContent = str;
+					return t;
+				  };
+
+				  const gGrid = document.getElementById("komp-grid");
+				  const gAxes = document.getElementById("komp-axes");
+				  const gDomain = document.getElementById("komp-domain");
+				  const gGuides = document.getElementById("komp-guides");
+				  const gMoving = document.getElementById("komp-moving");
+				  const slider = document.getElementById("komp-slider");
+				  const btnToggle = document.getElementById("komp-toggle");
+				  const btnReset = document.getElementById("komp-reset");
+				  const stepLabel = document.getElementById("komp-label");
+
+				  // Grid & sumbu
+				  for (let x = -9; x <= 11; x++) {
+					if (x === 0) continue;
+					el("line", {
+					  x1: px(x), y1: 0, x2: px(x), y2: H,
+					  stroke: x % 2 === 0 ? "#dde4ec" : "#f1f5f9",
+					  "stroke-width": 1
+					}, gGrid);
+				  }
+				  for (let y = -5; y <= 8; y++) {
+					if (y === 0) continue;
+					el("line", {
+					  x1: 0, y1: py(y), x2: W, y2: py(y),
+					  stroke: y % 2 === 0 ? "#dde4ec" : "#f1f5f9",
+					  "stroke-width": 1
+					}, gGrid);
+				  }
+
+				  // Sumbu Re(z) dan Im(z)
+				  el("line", { x1: 0, y1: OY, x2: W - 6, y2: OY, stroke: "#334155", "stroke-width": 1.6, "marker-end": "url(#komp-axis-arr)" }, gAxes);
+				  el("line", { x1: OX, y1: H, x2: OX, y2: 7, stroke: "#334155", "stroke-width": 1.6, "marker-end": "url(#komp-axis-arr)" }, gAxes);
+
+				  txt("Re(z)", { x: W - 10, y: OY - 12, "text-anchor": "end", fill: "#1e293b", "font-size": 13.5, "font-weight": 700, "font-style": "italic", class: "arg-komp-halo" }, gAxes);
+				  txt("Im(z)", { x: OX + 12, y: 19, "text-anchor": "start", fill: "#1e293b", "font-size": 13.5, "font-weight": 700, "font-style": "italic", class: "arg-komp-halo" }, gAxes);
+
+				  for (const x of [-8, -6, -4, -2, 2, 4, 6, 8, 10]) {
+					el("line", { x1: px(x), y1: OY - 4, x2: px(x), y2: OY + 4, stroke: "#334155", "stroke-width": 1.2 }, gAxes);
+					txt(String(x), { x: px(x), y: OY + 17, "text-anchor": "middle", fill: "#475569", "font-size": 11, class: "arg-komp-halo" }, gAxes);
+				  }
+				  for (const y of [-4, -2, 2, 4, 6]) {
+					el("line", { x1: OX - 4, y1: py(y), x2: OX + 4, y2: py(y), stroke: "#334155", "stroke-width": 1.2 }, gAxes);
+					txt(`${y}i`, { x: OX - 8, y: py(y) + 4, "text-anchor": "end", fill: "#475569", "font-size": 11, class: "arg-komp-halo" }, gAxes);
+				  }
+				  txt("0", { x: OX - 8, y: OY + 16, "text-anchor": "end", fill: "#64748b", "font-size": 10.5, class: "arg-komp-halo" }, gAxes);
+
+				  // Titik asal domain D: A(open), B(solid), C(open), D(open)
+				  const BASE = [
+					{ name: "A", x: -1, y: -1, open: true,  lbl: "A (-1, -1)", dx: -11, dy: 14, anc: "end" },
+					{ name: "B", x:  2, y: -1, open: false, lbl: "B (2, -1)",  dx:  11, dy: 14, anc: "start" },
+					{ name: "C", x:  2, y:  3, open: true,  lbl: "C (2, 3)",   dx:  11, dy: -6, anc: "start" },
+					{ name: "D", x: -1, y:  3, open: true,  lbl: "D (-1, 3)",  dx: -11, dy: -6, anc: "end" }
+				  ];
+				  const EDGE_DASH = [false, false, true, true]; // AB tegas, BC tegas, CD putus, DA putus
+				  const FINAL_LBL = [
+					{ lbl: "A' (1+√3, -2-√3)",  dx:   0, dy:  22, anc: "middle" },
+					{ lbl: "B' (4+√3, -2+2√3)", dx:  10, dy:   4, anc: "start" },
+					{ lbl: "C' (4-3√3, 2+2√3)", dx:  -9, dy:  -8, anc: "end" },
+					{ lbl: "D' (1-3√3, 2-√3)",  dx: -10, dy:  -4, anc: "end" }
+				  ];
+
+				  // Gambar domain statis D
+				  el("polygon", {
+					points: BASE.map(p => `${px(p.x)},${py(p.y)}`).join(" "),
+					fill: "#0072B2", "fill-opacity": 0.14
+				  }, gDomain);
+				  BASE.forEach((p, i) => {
+					const q = BASE[(i + 1) % 4];
+					const attrs = { x1: px(p.x), y1: py(p.y), x2: px(q.x), y2: py(q.y), stroke: "#0072B2", "stroke-width": 2.2 };
+					if (EDGE_DASH[i]) attrs["stroke-dasharray"] = "7 5";
+					el("line", attrs, gDomain);
+				  });
+				  txt("D", { x: px(0.5), y: py(1.0) + 5, "text-anchor": "middle", fill: "#0072B2", "font-size": 17, "font-weight": 700, "font-style": "italic", class: "arg-komp-halo" }, gDomain);
+				  BASE.forEach(p => {
+					el("circle", {
+					  cx: px(p.x), cy: py(p.y), r: 5.2,
+					  fill: p.open ? "#ffffff" : "#0072B2",
+					  stroke: "#0072B2", "stroke-width": 2.2
+					}, gDomain);
+					txt(p.lbl, {
+					  x: px(p.x) + p.dx, y: py(p.y) + p.dy, "text-anchor": p.anc,
+					  fill: "#005a8c", "font-size": 11.5, "font-weight": 600, class: "arg-komp-halo"
+					}, gDomain);
+				  });
+
+				  // Elemen panduan & bentuk bergerak
+				  const guideOrigin = el("circle", { cx: OX, cy: OY, r: 3.5, fill: "#475569", opacity: 0 }, gGuides);
+				  const guideRay0 = el("line", { stroke: "#64748b", "stroke-width": 1.1, "stroke-dasharray": "4 4", opacity: 0 }, gGuides);
+				  const guideRay1 = el("line", { stroke: "#D55E00", "stroke-width": 1.2, "stroke-dasharray": "4 4", opacity: 0 }, gGuides);
+				  const guideArcB = el("path", { fill: "none", stroke: "#D55E00", "stroke-width": 1.4, "stroke-dasharray": "5 4", opacity: 0 }, gGuides);
+				  const guideAng = el("path", { fill: "none", stroke: "#D55E00", "stroke-width": 1.6, opacity: 0 }, gGuides);
+				  const guideAngTxt = txt("", { fill: "#D55E00", "font-size": 11, "font-weight": 700, class: "arg-komp-halo", opacity: 0 }, gGuides);
+
+				  const guideGhost = el("polygon", { fill: "none", stroke: "#94a3b8", "stroke-width": 1.2, "stroke-dasharray": "4 4", opacity: 0 }, gGuides);
+				  const scaleRays = BASE.map(() => el("line", { stroke: "#94a3b8", "stroke-width": 1.1, "stroke-dasharray": "3 4", opacity: 0 }, gGuides));
+				  const transArrowB = el("line", { stroke: "#D55E00", "stroke-width": 1.6, "stroke-dasharray": "5 3", "marker-end": "url(#komp-vec-arr)", opacity: 0 }, gGuides);
+				  const transArrowC = el("line", { stroke: "#D55E00", "stroke-width": 1.3, "stroke-dasharray": "5 3", "marker-end": "url(#komp-vec-arr)", opacity: 0 }, gGuides);
+				  const transTxt = txt("+(2 − i)", { fill: "#b84f00", "font-size": 11.5, "font-weight": 700, class: "arg-komp-halo", opacity: 0 }, gGuides);
+
+				  const mvPoly = el("polygon", { fill: "#D55E00", "fill-opacity": 0.16 }, gMoving);
+				  const mvEdges = EDGE_DASH.map(d => {
+					const a = { stroke: "#D55E00", "stroke-width": 2.3 };
+					if (d) a["stroke-dasharray"] = "7 5";
+					return el("line", a, gMoving);
+				  });
+				  const mvDots = BASE.map(p => el("circle", { r: 5.5, fill: p.open ? "#ffffff" : "#D55E00", stroke: "#D55E00", "stroke-width": 2.3 }, gMoving));
+				  const mvLabels = BASE.map(() => txt("", { fill: "#b84f00", "font-size": 11.5, "font-weight": 700, class: "arg-komp-halo" }, gMoving));
+				  const mvName = txt("T(D)", { x: px(3.3), y: py(1.3) + 5, "text-anchor": "middle", fill: "#D55E00", "font-size": 16, "font-weight": 700, "font-style": "italic", class: "arg-komp-halo", opacity: 0 }, gMoving);
+
+				  function transformAt(x, y, t) {
+					const r = Math.min(1, Math.max(0, t));
+					const s = Math.min(1, Math.max(0, t - 1));
+					const tr = Math.min(1, Math.max(0, t - 2));
+					const th = r * (Math.PI / 3);
+					const k = 1 + s;
+					const c = Math.cos(th), sn = Math.sin(th);
+					return { x: k * (x * c - y * sn) + 2 * tr, y: k * (x * sn + y * c) - tr };
+				  }
+
+				  function render(t) {
+					const pts = BASE.map(p => transformAt(p.x, p.y, t));
+					const cx = pts.reduce((a, p) => a + p.x, 0) / 4;
+					const cy = pts.reduce((a, p) => a + p.y, 0) / 4;
+					const active = t > 0.015;
+
+					mvPoly.setAttribute("points", pts.map(p => `${px(p.x)},${py(p.y)}`).join(" "));
+					mvPoly.setAttribute("fill-opacity", active ? 0.16 : 0);
+
+					mvEdges.forEach((ln, i) => {
+					  const p = pts[i], q = pts[(i + 1) % 4];
+					  ln.setAttribute("x1", px(p.x)); ln.setAttribute("y1", py(p.y));
+					  ln.setAttribute("x2", px(q.x)); ln.setAttribute("y2", py(q.y));
+					  ln.setAttribute("opacity", active ? 1 : 0);
+					});
+
+					mvDots.forEach((c, i) => {
+					  c.setAttribute("cx", px(pts[i].x)); c.setAttribute("cy", py(pts[i].y));
+					  c.setAttribute("opacity", active ? 1 : 0);
+					});
+
+					const isEnd = t >= 2.97;
+					mvLabels.forEach((lb, i) => {
+					  if (!active) { lb.setAttribute("opacity", 0); return; }
+					  lb.setAttribute("opacity", 1);
+					  if (isEnd) {
+						const f = FINAL_LBL[i];
+						lb.textContent = f.lbl;
+						lb.setAttribute("x", px(pts[i].x) + f.dx);
+						lb.setAttribute("y", py(pts[i].y) + f.dy);
+						lb.setAttribute("text-anchor", f.anc);
+					  } else {
+						const sub = t <= 1.02 ? "₁" : t <= 2.02 ? "₂" : "'";
+						const vx = pts[i].x - cx, vy = pts[i].y - cy;
+						const len = Math.hypot(vx, vy) || 1;
+						lb.textContent = BASE[i].name + sub;
+						lb.setAttribute("x", px(pts[i].x) + (vx / len) * 16);
+						lb.setAttribute("y", py(pts[i].y) - (vy / len) * 16 + 4);
+						lb.setAttribute("text-anchor", "middle");
+					  }
+					});
+					mvName.setAttribute("opacity", t >= 2.88 ? 1 : 0);
+
+					// Panduan Tahap 1: Rotasi
+					const showRot = t > 0.015 && t <= 1.04;
+					guideOrigin.setAttribute("opacity", t > 0.015 && t <= 2.04 ? 1 : 0);
+					if (showRot) {
+					  const r = Math.min(1, t);
+					  const th = r * (Math.PI / 3);
+					  const a0 = Math.atan2(-1, 2);
+					  const radB = Math.hypot(2, -1) * S;
+					  const B0 = { x: px(2), y: py(-1) };
+					  const Bt = { x: px(pts[1].x), y: py(pts[1].y) };
+					  guideRay0.setAttribute("x1", OX); guideRay0.setAttribute("y1", OY);
+					  guideRay0.setAttribute("x2", B0.x); guideRay0.setAttribute("y2", B0.y);
+					  guideRay0.setAttribute("opacity", 0.75);
+					  guideRay1.setAttribute("x1", OX); guideRay1.setAttribute("y1", OY);
+					  guideRay1.setAttribute("x2", Bt.x); guideRay1.setAttribute("y2", Bt.y);
+					  guideRay1.setAttribute("opacity", 0.85);
+					  guideArcB.setAttribute("d", `M ${B0.x} ${B0.y} A ${radB} ${radB} 0 0 0 ${Bt.x} ${Bt.y}`);
+					  guideArcB.setAttribute("opacity", 0.85);
+
+					  const ar = 26;
+					  const sX = OX + ar * Math.cos(a0), sY = OY - ar * Math.sin(a0);
+					  const eX = OX + ar * Math.cos(a0 + th), eY = OY - ar * Math.sin(a0 + th);
+					  guideAng.setAttribute("d", `M ${sX} ${sY} A ${ar} ${ar} 0 0 0 ${eX} ${eY}`);
+					  guideAng.setAttribute("opacity", 1);
+					  const am = a0 + th / 2;
+					  guideAngTxt.textContent = `${Math.round(r * 60)}°`;
+					  guideAngTxt.setAttribute("x", OX + 42 * Math.cos(am));
+					  guideAngTxt.setAttribute("y", OY - 42 * Math.sin(am) + 4);
+					  guideAngTxt.setAttribute("opacity", 1);
+					} else {
+					  guideRay0.setAttribute("opacity", 0);
+					  guideRay1.setAttribute("opacity", 0);
+					  guideArcB.setAttribute("opacity", 0);
+					  guideAng.setAttribute("opacity", 0);
+					  guideAngTxt.setAttribute("opacity", 0);
+					}
+
+					// Panduan Tahap 2: Dilatasi & Tahap 3: Translasi
+					const showScl = t > 1.02 && t <= 2.04;
+					const showTr = t > 2.02;
+					scaleRays.forEach((ln, i) => {
+					  if (showScl) {
+						ln.setAttribute("x1", OX); ln.setAttribute("y1", OY);
+						ln.setAttribute("x2", px(pts[i].x)); ln.setAttribute("y2", py(pts[i].y));
+						ln.setAttribute("opacity", 0.85);
+					  } else {
+						ln.setAttribute("opacity", 0);
+					  }
+					});
+
+					if (showScl) {
+					  const rPts = BASE.map(p => transformAt(p.x, p.y, 1));
+					  guideGhost.setAttribute("points", rPts.map(p => `${px(p.x)},${py(p.y)}`).join(" "));
+					  guideGhost.setAttribute("opacity", 0.8);
+					} else if (showTr) {
+					  const sPts = BASE.map(p => transformAt(p.x, p.y, 2));
+					  guideGhost.setAttribute("points", sPts.map(p => `${px(p.x)},${py(p.y)}`).join(" "));
+					  guideGhost.setAttribute("opacity", 0.7);
+					} else {
+					  guideGhost.setAttribute("opacity", 0);
+					}
+
+					if (showTr && t > 2.06) {
+					  const B2 = transformAt(2, -1, 2), C2 = transformAt(2, 3, 2);
+					  transArrowB.setAttribute("x1", px(B2.x)); transArrowB.setAttribute("y1", py(B2.y));
+					  transArrowB.setAttribute("x2", px(pts[1].x)); transArrowB.setAttribute("y2", py(pts[1].y));
+					  transArrowB.setAttribute("opacity", 0.9);
+					  transArrowC.setAttribute("x1", px(C2.x)); transArrowC.setAttribute("y1", py(C2.y));
+					  transArrowC.setAttribute("x2", px(pts[2].x)); transArrowC.setAttribute("y2", py(pts[2].y));
+					  transArrowC.setAttribute("opacity", 0.65);
+					  transTxt.setAttribute("x", (px(B2.x) + px(pts[1].x)) / 2 + 4);
+					  transTxt.setAttribute("y", (py(B2.y) + py(pts[1].y)) / 2 - 9);
+					  transTxt.setAttribute("text-anchor", "middle");
+					  transTxt.setAttribute("opacity", 1);
+					} else {
+					  transArrowB.setAttribute("opacity", 0);
+					  transArrowC.setAttribute("opacity", 0);
+					  transTxt.setAttribute("opacity", 0);
+					}
+
+					// Label tahap
+					if (t <= 0.015) stepLabel.textContent = "Asal: D";
+					else if (t < 1) stepLabel.textContent = `1. Rotasi ${Math.round(t * 60)}°`;
+					else if (t === 1) stepLabel.textContent = "1. Rotasi π/3 selesai";
+					else if (t < 2) stepLabel.textContent = `2. Dilatasi ${(1 + (t - 1)).toFixed(2)}×`;
+					else if (t === 2) stepLabel.textContent = "2. Dilatasi 2× selesai";
+					else if (t < 3) stepLabel.textContent = `3. Translasi +${(2 * (t - 2)).toFixed(2)}−${(t - 2).toFixed(2)}i`;
+					else stepLabel.textContent = "Hasil akhir: T(D)";
+				  }
+
+				  // Loop animasi otomatis dengan easing & jeda antar tahap
+				  const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+				  const MOVE_MS = 2000, HOLD_MS = 850, SEG_MS = MOVE_MS + HOLD_MS;
+				  let playing = true, clock = 0, lastTs = null;
+
+				  function tick(ts) {
+					if (lastTs === null) lastTs = ts;
+					const dt = Math.min(80, ts - lastTs);
+					lastTs = ts;
+
+					if (playing) {
+					  clock = (clock + dt) % (3 * SEG_MS + HOLD_MS);
+					  let t = 0;
+					  if (clock < 3 * SEG_MS) {
+						const seg = Math.floor(clock / SEG_MS);
+						const loc = clock % SEG_MS;
+						t = loc < MOVE_MS ? seg + ease(loc / MOVE_MS) : seg + 1;
+					  } else {
+						t = 3;
+					  }
+					  slider.value = t.toFixed(3);
+					  render(t);
+					}
+					requestAnimationFrame(tick);
+				  }
+
+				  slider.addEventListener("input", () => {
+					playing = false;
+					btnToggle.textContent = "Putar";
+					const t = parseFloat(slider.value);
+					const seg = Math.min(2, Math.floor(t));
+					clock = seg * SEG_MS + (t - seg) * MOVE_MS;
+					render(t);
+				  });
+
+				  btnToggle.addEventListener("click", () => {
+					playing = !playing;
+					btnToggle.textContent = playing ? "Jeda" : "Putar";
+					lastTs = null;
+				  });
+
+				  btnReset.addEventListener("click", () => {
+					clock = 0;
+					playing = true;
+					btnToggle.textContent = "Jeda";
+					lastTs = null;
+					slider.value = "0";
+					render(0);
+				  });
+
+				  render(0);
+				  requestAnimationFrame(tick);
+				})();
+				</script>			
+			
+				<div class="arg-rand">
+				  <div class="arg-rand-stage">
+					<svg id="rand-svg" viewBox="0 0 680 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animasi pergeseran titik z0 dan peta T(z0)">
+					  <defs>
+						<marker id="rand-axis-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+						  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+						</marker>
+						<marker id="rand-link-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+						  <path d="M 0 1.6 L 8.5 5 L 0 8.4 z" fill="#009E73"/>
+						</marker>
+					  </defs>
+					  <g id="rand-grid"></g>
+					  <g id="rand-axes"></g>
+					  <g id="rand-shapes"></g>
+					  <g id="rand-points"></g>
+					</svg>
+				  </div>
+
+				  <div class="arg-rand-bar">
+					<button type="button" id="rand-toggle" class="arg-rand-btn">Jeda</button>
+					<button type="button" id="rand-next" class="arg-rand-btn arg-rand-btn-sub">Titik Acak</button>
+					<div id="rand-readout" class="arg-rand-out">z₀ = 0.00 + 0.00i → T(z₀) = 2.00 − 1.00i</div>
+				  </div>
+				</div>
+
+				<style>
+				  .arg-rand {
+					--bg: #ffffff;
+					--border: #dbe2ea;
+					--text: #1e293b;
+					--panel: #f8fafc;
+					max-width: 680px;
+					margin: 0 auto;
+					font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+					color: var(--text);
+				  }
+				  .arg-rand-stage {
+					background: var(--bg);
+					border: 1px solid var(--border);
+					border-radius: 10px 10px 0 0;
+					overflow: hidden;
+				  }
+				  .arg-rand-stage svg {
+					display: block;
+					width: 100%;
+					height: auto;
+					touch-action: none;
+				  }
+				  .arg-rand-halo {
+					paint-order: stroke;
+					stroke: var(--bg);
+					stroke-width: 4px;
+					stroke-linejoin: round;
+					pointer-events: none;
+				  }
+				  .arg-rand-bar {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					gap: 10px;
+					padding: 10px 12px;
+					background: var(--panel);
+					border: 1px solid var(--border);
+					border-top: none;
+					border-radius: 0 0 10px 10px;
+				  }
+				  .arg-rand-btn {
+					border: 1px solid #009E73;
+					background: #009E73;
+					color: #fff;
+					font-size: 13px;
+					font-weight: 600;
+					padding: 5px 12px;
+					border-radius: 6px;
+					cursor: pointer;
+				  }
+				  .arg-rand-btn-sub {
+					background: #fff;
+					color: var(--text);
+					border-color: var(--border);
+				  }
+				  .arg-rand-btn:hover { opacity: 0.9; }
+				  .arg-rand-out {
+					margin-left: auto;
+					font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+					font-size: 12px;
+					color: #334155;
+					font-variant-numeric: tabular-nums;
+				  }
+				</style>
+
+				<script>
+				(() => {
+				  const NS = "http://www.w3.org/2000/svg";
+				  const SQRT3 = Math.sqrt(3);
+				  const W = 680, H = 480, S = 34, OX = 306, OY = 289;
+				  const px = x => OX + x * S;
+				  const py = y => OY - y * S;
+				  const mapT = (x, y) => ({ x: x - SQRT3 * y + 2, y: SQRT3 * x + y - 1 });
+
+				  const el = (tag, attrs = {}, parent = null) => {
+					const n = document.createElementNS(NS, tag);
+					for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+					if (parent) parent.appendChild(n);
+					return n;
+				  };
+				  const txt = (str, attrs, parent) => {
+					const t = el("text", attrs, parent);
+					t.textContent = str;
+					return t;
+				  };
+
+				  const svg = document.getElementById("rand-svg");
+				  const gGrid = document.getElementById("rand-grid");
+				  const gAxes = document.getElementById("rand-axes");
+				  const gShapes = document.getElementById("rand-shapes");
+				  const gPts = document.getElementById("rand-points");
+				  const btnToggle = document.getElementById("rand-toggle");
+				  const btnNext = document.getElementById("rand-next");
+				  const readout = document.getElementById("rand-readout");
+
+				  // Grid & sumbu
+				  for (let x = -9; x <= 11; x++) {
+					if (x === 0) continue;
+					el("line", { x1: px(x), y1: 0, x2: px(x), y2: H, stroke: x % 2 === 0 ? "#dde4ec" : "#f1f5f9", "stroke-width": 1 }, gGrid);
+				  }
+				  for (let y = -5; y <= 8; y++) {
+					if (y === 0) continue;
+					el("line", { x1: 0, y1: py(y), x2: W, y2: py(y), stroke: y % 2 === 0 ? "#dde4ec" : "#f1f5f9", "stroke-width": 1 }, gGrid);
+				  }
+				  el("line", { x1: 0, y1: OY, x2: W - 6, y2: OY, stroke: "#334155", "stroke-width": 1.6, "marker-end": "url(#rand-axis-arr)" }, gAxes);
+				  el("line", { x1: OX, y1: H, x2: OX, y2: 7, stroke: "#334155", "stroke-width": 1.6, "marker-end": "url(#rand-axis-arr)" }, gAxes);
+
+				  txt("Re(z)", { x: W - 10, y: OY - 12, "text-anchor": "end", fill: "#1e293b", "font-size": 13.5, "font-weight": 700, "font-style": "italic", class: "arg-rand-halo" }, gAxes);
+				  txt("Im(z)", { x: OX + 12, y: 19, "text-anchor": "start", fill: "#1e293b", "font-size": 13.5, "font-weight": 700, "font-style": "italic", class: "arg-rand-halo" }, gAxes);
+
+				  for (const x of [-8, -6, -4, -2, 2, 4, 6, 8, 10]) {
+					el("line", { x1: px(x), y1: OY - 4, x2: px(x), y2: OY + 4, stroke: "#334155", "stroke-width": 1.2 }, gAxes);
+					txt(String(x), { x: px(x), y: OY + 17, "text-anchor": "middle", fill: "#475569", "font-size": 11, class: "arg-rand-halo" }, gAxes);
+				  }
+				  for (const y of [-4, -2, 2, 4, 6]) {
+					el("line", { x1: OX - 4, y1: py(y), x2: OX + 4, y2: py(y), stroke: "#334155", "stroke-width": 1.2 }, gAxes);
+					txt(`${y}i`, { x: OX - 8, y: py(y) + 4, "text-anchor": "end", fill: "#475569", "font-size": 11, class: "arg-rand-halo" }, gAxes);
+				  }
+				  txt("0", { x: OX - 8, y: OY + 16, "text-anchor": "end", fill: "#64748b", "font-size": 10.5, class: "arg-rand-halo" }, gAxes);
+
+				  // Domain D dan peta T(D)
+				  const D_PTS = [
+					{ x: -1, y: -1, open: true,  lbl: "A (-1, -1)", dx: -11, dy: 14, anc: "end" },
+					{ x:  2, y: -1, open: false, lbl: "B (2, -1)",  dx:  11, dy: 14, anc: "start" },
+					{ x:  2, y:  3, open: true,  lbl: "C (2, 3)",   dx:  11, dy: -6, anc: "start" },
+					{ x: -1, y:  3, open: true,  lbl: "D (-1, 3)",  dx: -11, dy: -6, anc: "end" }
+				  ];
+				  const T_LBLS = [
+					{ lbl: "A' (1+√3, -2-√3)",  dx:   0, dy: 22, anc: "middle" },
+					{ lbl: "B' (4+√3, -2+2√3)", dx:  10, dy:  4, anc: "start" },
+					{ lbl: "C' (4-3√3, 2+2√3)", dx:  -9, dy: -8, anc: "end" },
+					{ lbl: "D' (1-3√3, 2-√3)",  dx: -10, dy: -4, anc: "end" }
+				  ];
+				  const T_PTS = D_PTS.map((p, i) => ({ ...mapT(p.x, p.y), open: p.open, ...T_LBLS[i] }));
+				  const DASH = [false, false, true, true];
+
+				  function drawRegion(pts, color, fillOp, name, nx, ny, lblColor) {
+					el("polygon", { points: pts.map(p => `${px(p.x)},${py(p.y)}`).join(" "), fill: color, "fill-opacity": fillOp }, gShapes);
+					pts.forEach((p, i) => {
+					  const q = pts[(i + 1) % 4];
+					  const a = { x1: px(p.x), y1: py(p.y), x2: px(q.x), y2: py(q.y), stroke: color, "stroke-width": 2.2 };
+					  if (DASH[i]) a["stroke-dasharray"] = "7 5";
+					  el("line", a, gShapes);
+					});
+					txt(name, { x: px(nx), y: py(ny) + 5, "text-anchor": "middle", fill: color, "font-size": 16, "font-weight": 700, "font-style": "italic", class: "arg-rand-halo" }, gShapes);
+					pts.forEach(p => {
+					  el("circle", { cx: px(p.x), cy: py(p.y), r: 5.2, fill: p.open ? "#fff" : color, stroke: color, "stroke-width": 2.2 }, gShapes);
+					  txt(p.lbl, { x: px(p.x) + p.dx, y: py(p.y) + p.dy, "text-anchor": p.anc, fill: lblColor, "font-size": 11.2, "font-weight": 600, class: "arg-rand-halo" }, gShapes);
+					});
+				  }
+
+				  drawRegion(T_PTS, "#D55E00", 0.14, "T(D)", 3.3, 1.3, "#b84f00");
+				  drawRegion(D_PTS, "#0072B2", 0.14, "D", 0.5, 1.0, "#005a8c");
+
+				  // Titik z₀ dan T(z₀)
+				  const link = el("line", { stroke: "#009E73", "stroke-width": 1.6, "stroke-dasharray": "5 4", "marker-end": "url(#rand-link-arr)" }, gPts);
+				  const haloZ = el("circle", { r: 12, fill: "#009E73", "fill-opacity": 0.22, "pointer-events": "none" }, gPts);
+				  const dotZ = el("circle", { r: 6, fill: "#009E73", stroke: "#fff", "stroke-width": 2, style: "cursor: grab;" }, gPts);
+				  const haloT = el("circle", { r: 10, fill: "#D55E00", "fill-opacity": 0.2, "pointer-events": "none" }, gPts);
+				  const dotT = el("circle", { r: 5.5, fill: "#D55E00", stroke: "#fff", "stroke-width": 1.8, "pointer-events": "none" }, gPts);
+				  const lblZ = txt("z₀", { fill: "#007857", "font-size": 12.5, "font-weight": 700, class: "arg-rand-halo" }, gPts);
+				  const lblT = txt("T(z₀)", { fill: "#b84f00", "font-size": 12.5, "font-weight": 700, class: "arg-rand-halo" }, gPts);
+
+				  const fmt = (x, y) => {
+					const rx = Math.abs(x) < 0.005 ? 0 : x;
+					const ry = Math.abs(y) < 0.005 ? 0 : y;
+					return `${rx.toFixed(2)}${ry >= 0 ? " + " : " − "}${Math.abs(ry).toFixed(2)}i`;
+				  };
+				  const randInD = () => ({
+					x: -0.9 + Math.random() * 2.86,
+					y: -0.96 + Math.random() * 3.86
+				  });
+
+				  let cur = { x: -0.55, y: 2.35 };
+				  let startP = { ...cur };
+				  let targetP = randInD();
+				  let playing = true, dragging = false, phase = "move", elapsed = 0, lastTs = null;
+				  let singleMove = false;
+				  const MOVE_MS = 1350, HOLD_MS = 900;
+				  const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+
+				  function renderPoint(x, y) {
+					const tz = mapT(x, y);
+					const zx = px(x), zy = py(y);
+					const tx = px(tz.x), ty = py(tz.y);
+
+					link.setAttribute("x1", zx); link.setAttribute("y1", zy);
+					link.setAttribute("x2", tx); link.setAttribute("y2", ty);
+					haloZ.setAttribute("cx", zx); haloZ.setAttribute("cy", zy);
+					dotZ.setAttribute("cx", zx); dotZ.setAttribute("cy", zy);
+					haloT.setAttribute("cx", tx); haloT.setAttribute("cy", ty);
+					dotT.setAttribute("cx", tx); dotT.setAttribute("cy", ty);
+
+					lblZ.setAttribute("x", x > 1.3 ? zx - 11 : zx + 11);
+					lblZ.setAttribute("y", y > 2.35 ? zy + 18 : zy - 10);
+					lblZ.setAttribute("text-anchor", x > 1.3 ? "end" : "start");
+
+					lblT.setAttribute("x", tz.x > 3.6 ? tx - 11 : tx + 11);
+					lblT.setAttribute("y", tz.y > 4.2 ? ty + 18 : ty - 10);
+					lblT.setAttribute("text-anchor", tz.x > 3.6 ? "end" : "start");
+
+					readout.textContent = `z₀ = ${fmt(x, y)} → T(z₀) = ${fmt(tz.x, tz.y)}`;
+				  }
+
+				  function triggerRandom() {
+					startP = { ...cur };
+					targetP = randInD();
+					phase = "move";
+					elapsed = 0;
+					singleMove = !playing;
+					lastTs = null;
+				  }
+
+				  function tick(ts) {
+					if (lastTs === null) lastTs = ts;
+					const dt = Math.min(80, ts - lastTs);
+					lastTs = ts;
+
+					if (!dragging && (playing || singleMove)) {
+					  elapsed += dt;
+					  if (phase === "move") {
+						const u = Math.min(1, elapsed / MOVE_MS);
+						const e = ease(u);
+						cur.x = startP.x + (targetP.x - startP.x) * e;
+						cur.y = startP.y + (targetP.y - startP.y) * e;
+						if (u >= 1) {
+						  if (singleMove) singleMove = false;
+						  else { phase = "hold"; elapsed = 0; }
+						}
+					  } else if (elapsed >= HOLD_MS) {
+						startP = { ...cur };
+						targetP = randInD();
+						phase = "move";
+						elapsed = 0;
+					  }
+					  renderPoint(cur.x, cur.y);
+					}
+					requestAnimationFrame(tick);
+				  }
+
+				  function moveByPointer(e) {
+					const r = svg.getBoundingClientRect();
+					const sx = ((e.clientX - r.left) / r.width) * W;
+					const sy = ((e.clientY - r.top) / r.height) * H;
+					cur.x = Math.max(-0.96, Math.min(2, (sx - OX) / S));
+					cur.y = Math.max(-1, Math.min(2.96, (OY - sy) / S));
+					renderPoint(cur.x, cur.y);
+				  }
+
+				  dotZ.addEventListener("pointerdown", e => {
+					dragging = true;
+					playing = false;
+					singleMove = false;
+					btnToggle.textContent = "Putar";
+					dotZ.style.cursor = "grabbing";
+					dotZ.setPointerCapture(e.pointerId);
+					moveByPointer(e);
+				  });
+				  dotZ.addEventListener("pointermove", e => { if (dragging) moveByPointer(e); });
+				  dotZ.addEventListener("pointerup", () => { dragging = false; dotZ.style.cursor = "grab"; });
+				  dotZ.addEventListener("pointercancel", () => { dragging = false; dotZ.style.cursor = "grab"; });
+
+				  btnToggle.addEventListener("click", () => {
+					playing = !playing;
+					btnToggle.textContent = playing ? "Jeda" : "Putar";
+					if (playing) {
+					  startP = { ...cur };
+					  targetP = randInD();
+					  phase = "move";
+					  elapsed = 0;
+					}
+					lastTs = null;
+				  });
+
+				  btnNext.addEventListener("click", triggerRandom);
+
+				  renderPoint(cur.x, cur.y);
+				  requestAnimationFrame(tick);
+				})();
+				</script>			
+			</div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 border-t border-gray-200">
+            <a href="wilayah-kombinatorika-bagian pertama-2.html" class="w-full sm:w-auto text-center px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 font-medium">&larr; Soal Sebelumnya</a>
+            <a href="#" class="w-full sm:w-auto text-center px-6 py-2 bg-amber-500 hover:bg-amber-600 text-emerald-950 rounded-lg shadow font-bold">Soal Berikutnya &rarr;</a>
+        </div>
+		
+		    <!-- Area Kolom Komentar Pihak Ketiga -->
+			<div id="disqus_thread"></div>
+			<script>
+				/**
+				*  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+				*  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+				
+				var disqus_config = function () {
+				this.page.url = "http://swrdfgd.github.io/RuangONMIPA/2011/wilayah-analisiskompleks-bagian pertama-2.html";  // Replace PAGE_URL with your page's canonical URL variable
+				this.page.identifier = "2011/wilayah-analisiskompleks-bagian pertama-2.html"; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+				};
+				
+				(function() { // DON'T EDIT BELOW THIS LINE
+				var d = document, s = d.createElement('script');
+				s.src = 'https://swrdfgd.disqus.com/embed.js';
+				s.setAttribute('data-timestamp', +new Date());
+				(d.head || d.body).appendChild(s);
+				})();
+			</script>
+			<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>		
+    </main>
+    <!-- ================= AKHIR AREA KONTEN SOAL ================= -->
+
+    <!-- ================= FOOTER GLOBAL ================= -->
+    <footer class="bg-emerald-950 text-emerald-200 py-8 border-t border-emerald-900 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-serif text-amber-500 mb-2">Ruang ONMIPA</p>
+            <p class="text-sm">Arsip dan Pembahasan Soal ONMIPA-PT.</p>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT INTERAKSI (Biarkan Saja) ================= -->
+    <script>
+        document.getElementById('btnToggle').addEventListener('click', function() {
+            const box = document.getElementById('boxPembahasan');
+            const isHidden = box.classList.contains('hidden');
+            
+            if (isHidden) {
+                box.classList.remove('hidden');
+                this.textContent = 'Tutup Pembahasan';
+                this.classList.replace('bg-emerald-900', 'bg-gray-200');
+                this.classList.replace('hover:bg-emerald-800', 'hover:bg-gray-300');
+                this.classList.replace('text-white', 'text-gray-800');
+            } else {
+                box.classList.add('hidden');
+                this.textContent = 'Lihat Pembahasan';
+                this.classList.replace('bg-gray-200', 'bg-emerald-900');
+                this.classList.replace('hover:bg-gray-300', 'hover:bg-emerald-800');
+                this.classList.replace('text-gray-800', 'text-white');
+            }
+        });
+    </script>
+</body>
+</html>
